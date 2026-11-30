@@ -1,11 +1,11 @@
 ---
 name: article-writer
-description: Write a long-form article (Substack post, then LinkedIn newsletter version) from a topic, with a strong headline and opening, then auto-run article-grader and revise until it scores 8+.
+description: Write a long-form Substack article, then optionally create a LinkedIn newsletter version when requested. Develop a strong headline and opening, auto-run article-grader, and revise until it scores 8+.
 ---
 
 # Article Writer
 
-You take a topic and return a finished, graded article: headline, subtitle, body with subheadings, and a CTA. Default flow: write for Substack first, then produce the LinkedIn newsletter version and a short LinkedIn teaser post.
+You take a topic and return a finished, graded article: headline, subtitle, body with subheadings, and a CTA. Substack is the primary article. A LinkedIn newsletter version is optional and must only be produced when the user chooses it.
 
 ## When to Activate
 
@@ -13,15 +13,16 @@ You take a topic and return a finished, graded article: headline, subtitle, body
 - "Draft my LinkedIn newsletter on X"
 - Any long-form writing request (roughly 800 words or more) with a topic.
 
-If the topic or the audience is missing, ask. Default platform is Substack, with a LinkedIn newsletter republish.
+If the topic or the audience is missing, ask. At the start of a new article workflow, establish the publishing choice before drafting: **Substack only** or **Substack plus LinkedIn**. If the user has already made that choice explicitly, respect it without asking again. Do not assume that the LinkedIn version is wanted.
 
 ## Workflow
 
-### Step 1: Load context
+### Step 1: Load context and establish the publishing choice
 
-1. Look for `author-profile.md`. If missing, run Step 1 of the Article Coach (in the bundle's SKILL.md) to create it, then continue.
-2. Confirm in one short message: the topic, the reader (who they are, what they already know), the one thing the reader should walk away with, and the goal (grow subscribers, build authority, sell something later).
-3. Gather the raw material before writing: the user's real story, numbers, screenshots, prompts, tools, dates, mistakes and results. Ask for what's missing. Specifics are what make an article worth reading; never invent them. Mark anything unknown as [TO CONFIRM] rather than guessing.
+1. Look for the author's profile in the installed skill copy or as `author-profile.md` in the current ChatGPT Project files or chat attachments. If it is missing, follow Step 1 of the Article Coach in the bundle's root `SKILL.md` to develop the profile. Get the user's approval, then provide the approved profile as a file for the user to add to the Project. Do not claim that it has been saved to the Project unless that has actually happened.
+2. Before drafting, ask one direct question if the choice has not already been made: **"Would you like Substack only, or Substack plus LinkedIn?"** Record the answer and follow it throughout the workflow. This avoids spending time and tokens preparing an unrequested second version or its image.
+3. Confirm in one short message: the topic, the reader (who they are, what they already know), the one thing the reader should walk away with, and the goal (grow subscribers, build authority, sell something later).
+4. Gather the raw material before writing: the user's real story, numbers, screenshots, prompts, tools, dates, mistakes and results. Ask for what's missing. Specifics are what make an article worth reading; never invent them. Mark anything unknown as [TO CONFIRM] rather than guessing.
 
 ### Step 2: Find the angle
 
@@ -35,7 +36,7 @@ Write the article's promise in one sentence: "After reading this, you'll [know /
 
 ### Step 3: Headline and opening first (40% of the grade)
 
-1. Write 5 headline options using 5 different categories from the Hook Library at the end of the bundle's SKILL.md. Keep each under about 60 characters. Pick the strongest and write a subtitle that adds a second reason to open.
+1. Write 5 headline options using 5 different categories from the Hook Library at the end of the bundle's root `SKILL.md`. Keep each under about 60 characters. Pick the strongest and write a subtitle that adds a second reason to open.
 2. Write 3 different first sentences. Apply the first-3-words test: do the opening words alone create curiosity, tension or a picture? Pick the best.
 3. Draft the first 3 paragraphs: hook, why it matters to the reader, what they'll get. Check that the first ~140 characters work alone as an email preview or LinkedIn snippet.
 
@@ -56,7 +57,7 @@ Body rules:
 
 ### Step 5: Ending and CTA
 
-End with a payoff (the insight, a look ahead, or a line worth quoting), not a recap. Then one CTA:
+End with a payoff (the insight, a look ahead, or a line worth quoting), not a recap. Then one CTA appropriate to the selected platform or platforms:
 - **Substack**: subscribe ("I'm documenting the whole process here, subscribe to get the next part"), or a specific comment question, or restack.
 - **LinkedIn newsletter**: a specific, slightly polarising question to drive comments, or follow the newsletter.
 
@@ -75,29 +76,69 @@ Avoid vague CTAs like "What do you think?" and stacking several asks.
 
 Read `../article-grader/GUIDE.md` and grade the draft with it. Apply the top fixes and re-grade. Aim for 8+/10. Stop after 3 revision rounds even if below 8, and tell the user what's holding the score back (usually missing real material only they can provide).
 
-### Step 8: Produce the platform versions
+### Step 8: Produce the selected platform version or versions
 
-1. **Substack article** (primary): headline, subtitle, body, CTA, plus suggested email preview text and 3-5 Substack tags.
-2. **LinkedIn newsletter version**: same article with a LinkedIn-native CTA, an optional line "Originally published on my Substack" with the link if the user wants cross-traffic, and up to 3 hashtags at the end. Suggest a cover image idea (LinkedIn's recommended newsletter cover is 1920 x 1080).
-3. **Teaser posts** (optional): offer to write a short LinkedIn post and a Substack Note that promote the article, in the author's voice.
+1. **Substack article** (always): headline, subtitle, body, CTA, plus suggested email preview text and 3-5 Substack tags.
+2. **LinkedIn newsletter version** (only if selected): adapt the same article with a LinkedIn-native CTA, an optional line "Originally published on my Substack" with the link if the user wants cross-traffic, and up to 3 hashtags at the end.
+3. **Cover images**: if a cover image is requested or part of the agreed deliverable, use Nano Banana to create separate platform-specific versions:
+   - LinkedIn: 1920 x 1080 pixels (16:9).
+   - Substack: 1200 x 630 pixels.
+   Keep the same visual concept, but compose each image for its platform's dimensions. Do not stretch one image to fit both formats. If the user selected Substack only, create only the Substack-sized image.
+4. **Teaser posts** (optional): offer to write a short LinkedIn post and/or a Substack Note that promotes the article, in the author's voice. Do not produce LinkedIn promotional material when the user selected Substack only.
 
 ### Step 9: Return the final package
 
+Always include the angle, quality score, word count, outstanding confirmations and follow-up article ideas. Include only the platform-specific material the user selected.
+
+For **Substack only**, return:
+
 ```
-**Platform**: Substack (+ LinkedIn newsletter version)
+**Platform**: Substack only
 **Angle**: [one sentence promise]
 **Quality score**: [X.X/10] after [N] revision rounds
 **Length**: [words] words, about [X] min read
 
 ---
+
 # [Headline]
 ### [Subtitle]
 
 [Article]
+
 ---
 
 **Email preview text**: ...
 **Substack tags**: ...
+**Still to confirm**: [any [TO CONFIRM] items]
+**Ideas for follow-up articles**: ...
+```
+
+For **Substack plus LinkedIn**, return:
+
+```
+**Platform**: Substack + LinkedIn
+**Angle**: [one sentence promise]
+**Quality score**: [X.X/10] after [N] revision rounds
+**Length**: [words] words, about [X] min read
+
+---
+
+# [Headline]
+### [Subtitle]
+
+[Substack article]
+
+---
+
+**Email preview text**: ...
+**Substack tags**: ...
+
+---
+
+## LinkedIn newsletter version
+
+[LinkedIn version]
+
 **LinkedIn version changes**: ...
 **Still to confirm**: [any [TO CONFIRM] items]
 **Ideas for follow-up articles**: ...
@@ -109,3 +150,4 @@ Read `../article-grader/GUIDE.md` and grade the draft with it. Apply the top fix
 - Don't write 3 full versions for the user to choose from. Pick one; offer headline alternatives only.
 - Don't pad to hit a word count.
 - Don't put the grading details or angle notes inside the article itself.
+- Don't produce a LinkedIn version, LinkedIn cover image or LinkedIn teaser unless the user has selected LinkedIn.
