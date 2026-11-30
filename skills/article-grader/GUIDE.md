@@ -21,14 +21,27 @@ If the user pastes a long piece of writing with no instruction, default to gradi
 
 ### Step 1: Get the article
 
-Inline text or a file path. If standalone, ask for:
+Inline text or a file path.
+
+If invoked by `article-writer`, inherit the publishing choice already made by the user. Do not ask the user to choose again.
+
+If standalone, ask for:
 1. The article (headline, subtitle and body)
 2. Where it will be published (Substack, LinkedIn newsletter, blog)
 3. Who it's for, if not obvious
 
 ### Step 2: Read the author profile if available
 
-Look for `author-profile.md`. If found, grade voice against it. If missing, grade voice on whether it sounds like a real, specific person and note that no author profile was found.
+Look for the author profile in this order:
+1. The installed skill's author profile, if present.
+2. `author-profile.md` in the current ChatGPT Project files.
+3. An author profile attached to the current conversation.
+
+If found, grade voice against the approved author profile.
+
+If missing, grade voice on whether it sounds like a real, specific person and note that no author profile was found.
+
+Do not claim to have accessed or read a profile that is not available in the current context.
 
 ### Step 3: Grade across 8 dimensions (each 1-10)
 
@@ -47,6 +60,8 @@ Be specific about the problem whenever a score is under 8.
 
 ### Step 4: Run the voice and format rules audit (pass/fail)
 
+Where the approved author profile explicitly specifies a stylistic preference or exception to a general voice or format rule, respect that preference when grading. Do not automatically penalise an approved author-specific choice. Distinguish deliberate style from accidental inconsistency or poor writing.
+
 | Rule | Pass = |
 |------|--------|
 | Em dashes | Zero em dashes; use commas, full stops or brackets instead |
@@ -57,7 +72,7 @@ Be specific about the problem whenever a score is under 8.
 | AI tells | No "delve", "tapestry", "game-changer", "unlock", "elevate", "in the ever-evolving landscape", "it's not just X, it's Y" used repeatedly |
 | Paragraph length | No paragraph over 5 sentences or about 80 words |
 | Subheadings | At least one subheading per ~400 words in articles over 800 words |
-| Hashtags | None in the Substack article body; at most 3 at the end of a LinkedIn newsletter article |
+| Hashtags | Substack: none in the article body. LinkedIn newsletter: at most 3 at the end. Apply only the rule relevant to the selected publishing platform. |
 
 ### Step 5: Calculate the overall score
 
@@ -73,6 +88,8 @@ Be specific about the problem whenever a score is under 8.
 | Ending & CTA | 5% |
 
 Each failed audit rule subtracts 0.3 from the overall score (capped at -2).
+
+Calculate the weighted average of the eight dimensions using the weights shown above. Apply the audit deductions afterwards. The final score cannot fall below 0 or exceed 10. Round the final score to one decimal place.
 
 Headline plus opening is 40% of the score. In long-form, the headline earns the open and the first 3 paragraphs earn the read. If either is weak, nothing else gets seen. But unlike a social post, the body matters too, so substance and momentum together carry another 25%.
 
