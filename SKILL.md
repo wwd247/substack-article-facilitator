@@ -92,7 +92,7 @@ Keep the user's own words where they gave them. Say which wording or examples ar
 
 ## Step 6: Grade until 8+
 
-Run `skills/article-grader/GUIDE.md` on the draft. Apply the top fixes and grade again, up to 3 rounds, until it scores 8 or more. Then show the user the score and the one weakness still holding it back (usually a section that needs a real example only they can give).
+Run `skills/article-grader/GUIDE.md` on the draft. Pass through the publishing choice established in Step 1 so the grader applies only the rules relevant to the selected platform; do not ask the user to choose again. Apply the top fixes and grade again, up to 3 rounds, until it scores 8 or more. Then show the user the score and the one weakness still holding it back (usually a section that needs a real example only they can give).
 
 ## Step 7: Images
 
