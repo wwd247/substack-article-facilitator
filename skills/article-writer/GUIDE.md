@@ -74,7 +74,7 @@ Avoid vague CTAs like "What do you think?" and stacking several asks.
 
 ### Step 7: Auto-invoke article-grader and revise
 
-Read `../article-grader/GUIDE.md` and grade the draft with it. Apply the top fixes and re-grade. Aim for 8+/10. Stop after 3 revision rounds even if below 8, and tell the user what's holding the score back (usually missing real material only they can provide).
+Read `../article-grader/GUIDE.md` and grade the draft with it. Pass the publishing choice established at the beginning of the workflow to Article Grader so it applies only the rules relevant to the selected platform or platforms. Do not ask the user to choose again. Apply the top fixes and re-grade. Aim for 8+/10. Stop after 3 revision rounds even if below 8, and tell the user what's holding the score back (usually missing real material only they can provide).
 
 ### Step 8: Produce the selected platform version or versions
 
